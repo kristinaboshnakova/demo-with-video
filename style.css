@@ -1,0 +1,504 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+header{
+    z-index: 999;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 200px;
+    transition: 0.5s ease;
+}
+
+
+header .brand{
+    color: #fff;
+    font-size: 1.5em;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+header .navigation{
+    position: relative;
+}
+
+
+header .navigation .navigation-items a{
+    position: relative;
+    color: #fff;
+    font-size: 1.2em;
+    font-weight: 500;
+    text-decoration: none;
+    margin-left: 30px;
+    transition: 0.3s ease;
+    }
+
+
+header .navigation .navigation-items a:before{
+    content: '';
+    position: absolute;
+    background: #49799e;
+    width: 0;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    transition: 0.3s ease;
+}
+
+
+header .navigation .navigation-items a:hover:before{
+   
+    width: 70%;
+}
+
+section{
+    padding: 100px 200px;
+}
+
+.home{
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    background: #4ea9ee;
+
+}
+
+.home:before{
+    z-index: 777;
+    content: '';
+    position: absolute;
+    /*background: rgba(3, 96, 251, 0.3);*/
+    width: 100%;
+    height: 100%;
+    top:0;
+    left:0;
+    
+}
+
+.home .content{
+    z-index: 888;
+    color: #fff;
+    width: 70%;
+    margin-top: 50px;
+    display: none;
+}
+
+.home .content.active{
+    display: block;
+}
+
+.home .content h1{
+    font-size: 4em;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    line-height: 75px;
+    margin-bottom: 40px;
+}
+.home .content h1 span{
+    font-size: 1.2em;
+    font-weight: 600;
+}
+
+.home .content p{
+    margin-bottom: 65px;
+}
+
+.home .content a{
+    background: #fff;
+    padding: 15px 35px;
+    color: #1680AC;
+    font-size: 1.1em;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 2px;
+}
+
+.home .content a:hover{
+    background-color: #00090e;
+    transition: 0.5s ease;
+}
+
+.home .media-icons{
+    z-index: 888;
+    position: absolute;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    transition: 0.5s ease;
+}
+
+.home .media-icons a{
+    color: #fff;
+    font-size: 1.6em;
+    transform: 0.3s ease;
+}
+
+.home .media-icons a:not(:last-child){
+    margin-bottom: 20px;
+}
+.home .media-icons a:hover{
+    transform: scale(1.3);
+}
+
+
+.home video{
+    z-index: 000;
+    position: absolute;
+    top:0;
+    left:0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+.slider-navigation{
+    z-index: 888;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translateY(80px);
+    margin-bottom: 12px;
+}
+
+.slider-navigation .nav-btn{
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 2px rgba(255, 255, 255, 0.5);
+    transition: 0.3s ease;
+}
+
+
+.slider-navigation .nav-btn.active{
+    background: #3792d8;
+}
+
+.slider-navigation .nav-btn:not(:last-child){
+    margin-right: 20px;
+}
+
+.slider-navigation .nav-btn:hover{
+    transform: scale(1.5);
+}
+
+/* DOBAVENO*/
+.slider-navigation .nav-btn{
+    position: relative;  /* <- това е ключовото */
+}
+
+.slider-navigation .nav-btn::after{
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 22px;                 /* голямото кръгче */
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid #4ea9ee;  /* цвета на “рамката” */
+    transform: translate(-50%, -50%) scale(0);
+    transition: 0.9s ease;
+}
+
+.slider-navigation .nav-btn.active::after{
+    transform: translate(-50%, -50%) scale(1);
+}
+/*Krai na dobavenoto*/
+
+
+.video-slide{
+    position: absolute;
+    width: 100%;
+    clip-path: circle(0% at 0 50%);
+}
+
+
+.video-slide.active{
+    clip-path: circle(150% at 0 50%);
+    transition: 2s ease;
+    transition-property: clip-path;
+}
+
+@media(max-width:1040px){
+    header {
+        padding: 12px 20px;  
+    }
+    
+    section{
+        padding: 100px 20px;
+    }
+
+
+    .home .media-icons{
+        right:15px;
+    }
+
+    header .navigation{
+       display: none;
+    }
+
+
+    header .navigation.active{
+        position: fixed;
+        width: 100%;
+        height: 100vh;
+        top:0;
+        left:0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: rgba(54, 52, 52, 0.5);
+    }
+
+    header .navigation .navigation-items a{
+        
+        color: #222;
+        font-size: 1.2em;
+        margin: 20px;
+        
+    }
+
+    header .navigation .navigation-items a:before{
+        background: rgb(26, 138, 167);
+        height: 4px;
+    }
+    
+
+    header .navigation.active .navigation-items{
+        background: #fff;
+        width: 600px;
+        max-width: 600px;
+        margin:20px;
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        border-radius: 5px;
+        box-shadow: 0 5px 25px rgb(1 1 1 / 20%);
+    }
+
+
+    .menu-btn{
+        background: url(menu.png)no-repeat;
+        background-size: 60px;
+        background-position: center;
+        width: 40px;
+        height: 40px;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+
+    .menu-btn.active{
+        z-index: 999;
+        background: url(close.png)no-repeat;
+        background-size:60px;
+        background-position: center;
+
+    }
+}
+
+
+
+/* =========================================================
+   RESPONSIVE PATCH (add at the END of your CSS)
+   No HTML/JS changes needed
+   ========================================================= */
+
+/* 1) Better mobile viewport behavior + safe areas (iPhone notch) */
+:root{
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+  }
+  
+  /* Use dynamic viewport height when available (prevents iOS address-bar jumps) */
+  .home{
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  
+  /* 2) Make base paddings fluid (override your big desktop padding on smaller screens) */
+  @media (max-width: 1040px){
+    /* Keep your intent, but make it device-friendly */
+    header{
+      padding-top: calc(12px + var(--safe-top));
+      padding-left: calc(16px + var(--safe-left));
+      padding-right: calc(16px + var(--safe-right));
+      padding-bottom: 12px;
+    }
+  
+    section{
+      /* replaces 100px 20px with a fluid clamp */
+      padding: clamp(72px, 12vh, 110px) clamp(14px, 4vw, 24px);
+    }
+  
+    /* Content should be full-width on phones */
+    .home .content{
+      width: 100%;
+      margin-top: clamp(24px, 6vh, 60px);
+    }
+  
+    /* Prevent giant headline overflow */
+    .home .content h1{
+      font-size: clamp(2.0rem, 7vw, 3.2rem);
+      line-height: 1.05;
+      letter-spacing: clamp(1px, 1vw, 4px);
+      margin-bottom: clamp(18px, 4vh, 34px);
+      word-break: break-word;
+    }
+  
+    .home .content h1 span{
+      font-size: 1.05em;
+    }
+  
+    .home .content p{
+      font-size: clamp(0.95rem, 2.8vw, 1.05rem);
+      line-height: 1.45;
+      max-width: 65ch;
+      margin-bottom: clamp(20px, 5vh, 48px);
+    }
+  
+    .home .content a{
+      padding: 12px 22px;
+      font-size: 1rem;
+      border-radius: 6px; /* only improves touch feel */
+      display: inline-block;
+    }
+  
+    /* Social icons: keep visible, avoid covering text on tiny screens */
+    .home .media-icons{
+      right: calc(10px + var(--safe-right));
+      bottom: calc(18px + var(--safe-bottom));
+      top: auto;
+      position: absolute;
+    }
+  
+    .home .media-icons a{
+      font-size: 1.35em;
+    }
+  
+    /* Slider dots: avoid huge translate on small screens */
+    .slider-navigation{
+      transform: translateY(0);
+      margin-top: clamp(22px, 6vh, 60px);
+      margin-bottom: calc(12px + var(--safe-bottom));
+    }
+  
+    /* Menu modal width should never force 600px */
+    header .navigation.active .navigation-items{
+      width: min(92vw, 420px);
+      max-width: 92vw;
+      padding: 28px 18px;
+    }
+  }
+  
+  /* 3) Small phones (iPhone SE / older Android) */
+  @media (max-width: 480px){
+    header .brand{
+      font-size: 1.15em;
+    }
+  
+    .menu-btn{
+      width: 38px;
+      height: 38px;
+     /* background-size: 34px;*/
+    }
+  
+    .home .content h1{
+      font-size: clamp(1.7rem, 8vw, 2.4rem);
+    }
+  
+    .home .media-icons a{
+      font-size: 1.25em;
+    }
+  
+    .slider-navigation .nav-btn{
+      width: 10px;
+      height: 10px;
+    }
+  
+    .slider-navigation .nav-btn::after{
+      width: 18px;
+      height: 18px;
+    }
+  }
+  
+  /* 4) Ultra-small screens (Galaxy Fold cover screen etc.) */
+  @media (max-width: 360px){
+    section{
+      padding: clamp(64px, 12vh, 95px) 12px;
+    }
+  
+    header{
+      padding-left: calc(12px + var(--safe-left));
+      padding-right: calc(12px + var(--safe-right));
+    }
+  
+    .home .content h1{
+      font-size: 1.55rem;
+      letter-spacing: 1px;
+    }
+  
+    .home .content p{
+      font-size: 0.92rem;
+    }
+  
+    header .navigation.active .navigation-items{
+      width: 94vw;
+      padding: 22px 14px;
+    }
+  
+    header .navigation .navigation-items a{
+      font-size: 1.05em;
+      margin: 14px;
+    }
+  }
+  
+  /* 5) Landscape phones (short height) */
+  @media (max-height: 480px){
+    section{
+      padding-top: calc(64px + var(--safe-top));
+      padding-bottom: calc(18px + var(--safe-bottom));
+    }
+  
+    .home .content{
+      margin-top: 18px;
+    }
+  
+    .slider-navigation{
+      margin-top: 18px;
+    }
+  }
+  
+  /* 6) Accessibility / touch: make sure small targets are tappable */
+  @media (hover: none){
+    header .navigation .navigation-items a{
+      padding: 10px 6px;
+    }
+    .slider-navigation .nav-btn{
+      /* enlarge tap area without changing visual */
+      outline: 10px solid transparent;
+    }
+  }
+  
